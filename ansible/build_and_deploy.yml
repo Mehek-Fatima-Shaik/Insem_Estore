@@ -1,0 +1,22 @@
+---
+- name: Build and deploy Estore app on Kubernetes
+  hosts: localhost
+  connection: local
+  vars:
+    backend_dir: "../Insem2_Estore_Backend"
+    frontend_dir: "../Insem2_Estore_Frontend"
+    k8s_dir: "../k8s"
+  tasks:
+    - name: Build backend Docker image
+      ansible.builtin.command:
+        cmd: docker build -t estore-backend:local .
+        chdir: "{{ backend_dir }}"
+
+    - name: Build frontend Docker image
+      ansible.builtin.command:
+        cmd: docker build -t estore-frontend:local .
+        chdir: "{{ frontend_dir }}"
+
+    - name: Apply Kubernetes manifests
+      ansible.builtin.command:
+        cmd: kubectl apply -f {{ k8s_dir }}
